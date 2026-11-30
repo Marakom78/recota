@@ -1,7 +1,0 @@
-node_modules/
-dist/
-server/content.json
-.env
-.env.*
-!.env.example
-*.log
