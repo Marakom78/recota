@@ -1,1 +1,17 @@
-import {defineConfig} from 'vite';import vue from '@vitejs/plugin-vue';export default defineConfig({base:process.env.GITHUB_ACTIONS ? (process.env.GITHUB_REPOSITORY?.split("/")[1]?.endsWith(".github.io") ? "/" : `/${process.env.GITHUB_REPOSITORY?.split("/")[1]}/`) : "/",plugins:[vue()],server:{proxy:{'/api':'http://127.0.0.1:8787'}},preview:{proxy:{'/api':'http://127.0.0.1:8787'}}});
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig(({ command }) => ({
+  plugins: [vue()],
+
+  base: command === 'build' ? '/recota/' : '/',
+
+  server: {
+    port: 5173
+  },
+
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true
+  }
+}))
